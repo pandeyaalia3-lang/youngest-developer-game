@@ -1,0 +1,140 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  height: 100vh;
+  overflow: hidden;
+  color: white;
+}
+
+/* TOP BAR */
+#topBar {
+  height: 70px;
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* BADGE */
+#badge {
+  background: gold;
+  color: #222;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-weight: bold;
+  font-size: 14px;
+  box-shadow: 0 0 10px rgba(255,215,0,0.7);
+}
+
+/* CHARACTER BUTTONS */
+#characterSelect button {
+  font-size: 14px;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 12px;
+  margin-right: 6px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  color: white;
+}
+
+#characterSelect button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+/* CHARACTER COLORS */
+.char1 {
+  background: linear-gradient(135deg, #ff595e, #ffca3a);
+}
+
+.char2 {
+  background: linear-gradient(135deg, #8ac926, #198754);
+}
+
+.char3 {
+  background: linear-gradient(135deg, #1982c4, #6a4c93);
+}
+
+/* GAME AREA */
+#gameArea {
+  position: relative;
+  height: calc(100vh - 70px);
+  width: 100vw;
+  background: linear-gradient(#7bed9f, #2ed573);
+  overflow: hidden;
+}
+
+/* PLAYER */
+#player {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  position: absolute;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  transition: top 0.08s, left 0.08s, background 0.3s;
+}
+
+/* PLAYER FACE (FUN TOUCH) */
+#player::after {
+  content: "😊";
+  position: absolute;
+  font-size: 22px;
+  top: 12px;
+  left: 13px;
+}
+
+/* MISSION BOX */
+#missionBox {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.55);
+  padding: 14px 22px;
+  border-radius: 18px;
+  font-size: 16px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+  animation: popUp 0.5s ease;
+}
+
+/* ANIMATION */
+@keyframes popUp {
+  from {
+    transform: translateX(-50%) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* MOBILE FRIENDLY */
+@media (max-width: 600px) {
+  #topBar {
+    flex-direction: column;
+    height: auto;
+    padding: 10px;
+  }
+
+  #characterSelect button {
+    margin-bottom: 5px;
+    font-size: 13px;
+  }
+
+  #badge {
+    margin-top: 8px;
+  }
+}
