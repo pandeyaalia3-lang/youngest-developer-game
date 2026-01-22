@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Youngest Developer Game</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      color: white;
+      overflow: hidden;
+    }
+
+    #topBar {
+      background: rgba(0,0,0,0.4);
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #badge {
+      background: gold;
+      color: black;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    #characterSelect {
+      padding: 10px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .char1 { background: #ff595e; }
+    .char2 { background: #8ac926; }
+    .char3 { background: #1982c4; }
+
+    #gameArea {
+      position: relative;
+      width: 100vw;
+      height: 90vh;
+      background: linear-gradient(#7bed9f, #2ed573);
+      overflow: hidden;
+    }
+
+    #player {
+      width: 50px;
+      height: 50px;
+      position: absolute;
+      top: 200px;
+      left: 200px;
+      border-radius: 12px;
+      transition: 0.1s;
+    }
+
+    #missionBox {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.5);
+      padding: 12px 20px;
+      border-radius: 15px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="topBar">
+    <div id="characterSelect">
+      <button class="char1" onclick="selectCharacter(1)">Character 1 (Runner)</button>
+      <button class="char2" onclick="selectCharacter(2)">Character 2 (Builder)</button>
+      <button class="char3" onclick="selectCharacter(3)">Character 3 (Thinker)</button>
+    </div>
+
+    <div id="badge">Built by the World’s Youngest Game Developer</div>
+  </div>
+
+  <div id="gameArea">
+    <div id="player"></div>
+    <div id="missionBox">Select a character to start</div>
+  </div>
+
+  <script>
+    const player = document.getElementById("player");
+    const missionBox = document.getElementById("missionBox");
+
+    let speed = 5;
+    let currentCharacter = 1;
+    let x = 200;
+    let y = 200;
+
+    function selectCharacter(char) {
+      currentCharacter = char;
+
+      if (char === 1) {
+        player.style.background = "#ff595e";
+        speed = 7;
+        missionBox.innerText = "🏃 Mission: Run around and explore the world!";
+      }
+
+      if (char === 2) {
+        player.style.background = "#8ac926";
+        speed = 4;
+        missionBox.innerText = "🏗 Mission: Imagine building a bridge here!";
+      }
+
+      if (char === 3) {
+        player.style.background = "#1982c4";
+        speed = 5;
+        missionBox.innerText = "🧠 Mission: Think and explore hidden ideas!";
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp" || e.key === "w") y -= speed;
+      if (e.key === "ArrowDown" || e.key === "s") y += speed;
+      if (e.key === "ArrowLeft" || e.key === "a") x -= speed;
+      if (e.key === "ArrowRight" || e.key === "d") x += speed;
+
+      // boundaries
+      x = Math.max(0, Math.min(window.innerWidth - 50, x));
+      y = Math.max(0, Math.min(window.innerHeight - 100, y));
+
+      player.style.left = x + "px";
+      player.style.top = y + "px";
+    });
+  </script>
+
+</body>
+</html>
